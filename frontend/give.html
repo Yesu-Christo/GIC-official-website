@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Giving | Glory Intercontinental Church</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .donation-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(25, 30, 70, 0.8);
+      padding: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      color: gold;
+      font-weight: bold;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: gold;
+    }
+
+    /* Custom Radio Buttons for Currency and Payment */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+    }
+
+    .option-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .option-label i {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #ccc;
+    }
+
+    .option-label span {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .option-label:hover {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: gold;
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    input[type="radio"]:checked + .option-label {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: gold;
+      color: gold;
+    }
+
+    input[type="radio"]:checked + .option-label i {
+      color: gold;
+    }
+
+    .amount-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-symbol {
+      position: absolute;
+      left: 15px;
+      color: gold;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .amount-input {
+      padding-left: 40px !important;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-content">
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+      <div class="top-bar-actions">
+        <button class="btn-live"><i class="fa-solid fa-play"></i> Live Services</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <div class="logo">
+      <i class="fa-solid fa-church" style="color: gold;"></i> Glory <span>Int'l</span>
+    </div>
+    <nav id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="buttons nav-buttons">
+      <button class="give" onclick="window.location.href='give.html'"><i class="fa-solid fa-heart"></i> Give</button>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- Inner Hero Section -->
+  <section class="inner-hero" style="background: linear-gradient(135deg, rgba(26, 31, 113, 0.9), rgba(15, 155, 142, 0.8));">
+    <div class="hero-content">
+      <h1>Online Giving</h1>
+      <p style="color: #e0e0e0; margin-top: 10px;">Partner with us to expand the Kingdom of God.</p>
+    </div>
+  </section>
+
+  <!-- Donation Form Section -->
+  <section class="sermons">
+    <div class="donation-container">
+      <form action="#" method="POST" id="donation-form">
+        
+        <!-- Currency Selection -->
+        <div class="form-group">
+          <label>Select Currency</label>
+          <div class="options-grid">
+            <label>
+              <input type="radio" name="currency" value="GHS" checked onchange="updateSymbol('GH₵')">
+              <div class="option-label">
+                <i class="fa-solid fa-cedi-sign"></i>
+                <span>GHS (Cedis)</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="currency" value="USD" onchange="updateSymbol('$')">
+              <div class="option-label">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <span>USD (Dollars)</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="currency" value="NGN" onchange="updateSymbol('₦')">
+              <div class="option-label">
+                <i class="fa-solid fa-naira-sign"></i>
+                <span>NGN (Naira)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Purpose of Giving -->
+        <div class="form-group">
+          <label>Purpose of Giving</label>
+          <select class="form-control" name="purpose" required>
+            <option value="" disabled selected>Select Purpose</option>
+            <option value="offering">Offering</option>
+            <option value="seed">Seed</option>
+            <option value="tithe">Tithe</option>
+            <option value="church_building">Church Building</option>
+            <option value="evangelism">Evangelism</option>
+            <option value="faith_life_books">Faith Life Books</option>
+            <option value="outreach">Outreach</option>
+          </select>
+        </div>
+
+        <!-- Amount Input -->
+        <div class="form-group">
+          <label>Donation Amount</label>
+          <div class="amount-wrapper">
+            <span class="currency-symbol" id="symbol-display">GH₵</span>
+            <input type="number" class="form-control amount-input" placeholder="0.00" min="1" step="0.01" required>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-group">
+          <label>Payment Method</label>
+          <div class="options-grid">
+            <label>
+              <input type="radio" name="payment_method" value="momo" checked>
+              <div class="option-label">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>Mobile Money</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="payment_method" value="card">
+              <div class="option-label">
+                <i class="fa-regular fa-credit-card"></i>
+                <span>Debit/Credit Card</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="payment_method" value="bank">
+              <div class="option-label">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Bank Transfer</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="payment_method" value="paypal">
+              <div class="option-label">
+                <i class="fa-brands fa-paypal"></i>
+                <span>PayPal</span>
+              </div>
+            </label>
+            <label>
+              <input type="radio" name="payment_method" value="cash">
+              <div class="option-label">
+                <i class="fa-solid fa-money-bill-1-wave"></i>
+                <span>Cash/Cheque Pledge</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="buttons" style="margin-top: 40px;">
+          <button type="button" class="give" style="width: 100%; font-size: 1.2rem; padding: 15px;" onclick="alert('Proceeding to payment gateway...')">Proceed to Pay</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3><i class="fa-solid fa-church" style="color: gold;"></i> Glory Int'l</h3>
+        <p>Raising leaders who will impact every sphere of society with the principles of Christ.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="#">History</a>
+        <a href="#">Church Services</a>
+        <a href="#">Statement of Faith</a>
+        <a href="#">Our Philosophy</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>123 Glory Avenue, Faith City</p>
+        <p>Phone: +233 552 010 444</p>
+        <p>Email: info@gloryintercontinental.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Glory Intercontinental Church. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function updateSymbol(symbol) {
+      document.getElementById('symbol-display').innerText = symbol;
+    }
+  </script>
+</body>
+</html>

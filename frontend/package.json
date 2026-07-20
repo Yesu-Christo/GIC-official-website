@@ -1,0 +1,12 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "Glory Intercontinental Church Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --proxy=/api:http://127.0.0.1:5000"
+  },
+  "dependencies": {
+    "live-server": "^1.2.2"
+  }
+}

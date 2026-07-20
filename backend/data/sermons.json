@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "title": "Faithful Living",
+    "speaker": "Pastor John Doe",
+    "date": "2026-06-10",
+    "youtubeId": "dQw4w9WgXcQ",
+    "thumbnail": "https://source.unsplash.com/featured/400x300?church"
+  },
+  {
+    "id": 2,
+    "title": "The Power of Prayer",
+    "speaker": "Pastor Jane Smith",
+    "date": "2026-06-17",
+    "youtubeId": "eYq7WapuDLU",
+    "thumbnail": "https://source.unsplash.com/featured/400x300?prayer"
+  }
+]

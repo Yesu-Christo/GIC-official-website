@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glory Intercontinental Church</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Top Bar (Similar to ICGC) -->
+  <div class="top-bar">
+    <div class="top-bar-content">
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener" title="Glory Intercontinental Church on YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://t.me/gicglorymedia" target="_blank" rel="noopener" title="Sunday Pictures on Telegram"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+      <div class="top-bar-actions">
+        <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener" style="text-decoration:none;">
+          <button class="btn-live"><i class="fa-brands fa-youtube"></i> Live Services</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header id="main-header">
+    <a href="index.html" class="logo">
+      <img src="assets/logo-gic-enhanced.png" alt="Glory Intercontinental Church" title="Glory Intercontinental Church">
+    </a>
+    <nav id="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="buttons nav-buttons">
+      <button class="give" onclick="window.location.href='give.html'"><i class="fa-solid fa-heart"></i> Give</button>
+    </div>
+    <button class="hamburger" id="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- Hero Slideshow Section -->
+  <section class="hero hero-slideshow" id="hero">
+
+    <!-- Slideshow Slides -->
+    <div class="slide-track">
+      <div class="slide active" style="background-image: url('assets/photo_2026-03-02_10-19-12.jpg');"></div>
+      <div class="slide" style="background-image: url('assets/photo_2026-03-16_15-00-49.jpg');"></div>
+      <div class="slide" style="background-image: url('assets/photo_2026-03-16_15-10-48.jpg');"></div>
+      <div class="slide" style="background-image: url('assets/landing page.jpg');"></div>
+    </div>
+
+    <!-- Dark gradient for legibility -->
+    <div class="hero-gradient-overlay"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-church"></i> Glory Intercontinental Church</div>
+      <h1>Experience the Glory of God</h1>
+      <p>Raising a Generation of Excellence and Establishing the Kingdom of God on Earth.</p>
+      <div class="buttons" style="margin-top: 35px;">
+        <button class="give"><i class="fa-solid fa-hands-praying"></i> I'm New Here</button>
+        <button class="live" style="background: transparent; border: 2px solid rgba(255,255,255,0.6); color: white;"><i class="fa-solid fa-play"></i> Watch Sermons</button>
+      </div>
+    </div>
+
+    <!-- Prev / Next arrows -->
+    <button class="slide-arrow slide-prev" id="slidePrev" aria-label="Previous slide">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="slide-arrow slide-next" id="slideNext" aria-label="Next slide">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Dot indicators -->
+    <div class="slide-dots" id="slideDots">
+      <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+      <button class="dot" data-index="1" aria-label="Slide 2"></button>
+      <button class="dot" data-index="2" aria-label="Slide 3"></button>
+      <button class="dot" data-index="3" aria-label="Slide 4"></button>
+    </div>
+
+    <!-- Scroll-down cue -->
+    <a href="#events" class="scroll-down-cue" aria-label="Scroll down">
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+
+  </section>
+
+  <!-- Quick Action Cards (Image Grid) -->
+  <section class="sermons" style="padding-top: 0;">
+    <div class="image-cards-grid">
+      
+      <a href="testimony.html" class="image-card active" style="background: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('assets/worship_service_1777569950099.png') center/cover;">
+        <div class="ribbon"><span>TESTIMONIES</span></div>
+        <div class="card-overlay">
+          <h3>Testimonies</h3>
+          <p>Click to send your testimonies</p>
+          <span class="card-btn">Click here</span>
+        </div>
+      </a>
+
+      <a href="#" class="image-card" style="background: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('assets/worship_service_1777569950099.png') center/cover;">
+        <div class="ribbon"><span>ONLINE</span></div>
+        <div class="card-overlay">
+          <h3>Online Streaming</h3>
+          <p>Watch services live</p>
+          <span class="card-btn">Watch here</span>
+        </div>
+      </a>
+
+      <a href="give.html" class="image-card" style="background: linear-gradient(135deg, rgba(114, 9, 183, 0.8), rgba(58, 12, 163, 0.9)), url('assets/church_hero_bg_1777569903880.png') center/cover;">
+        <div class="ribbon"><span>GIVE</span></div>
+        <div class="card-overlay">
+          <h3>Online Giving</h3>
+          <p>Give your offerings safely</p>
+          <span class="card-btn">Give here</span>
+        </div>
+      </a>
+
+      <a href="contact.html" class="image-card" style="background: linear-gradient(135deg, #0A1128, #1C3144);">
+        <div class="ribbon"><span>PRAYER</span></div>
+        <div class="card-overlay">
+          <h3>Prayer Request</h3>
+          <p>We will stand with you</p>
+          <span class="card-btn">Request here</span>
+        </div>
+      </a>
+
+      <a href="#" class="image-card" style="background: linear-gradient(135deg, #06D6A0, #049f76);">
+        <div class="ribbon"><span>10 YR PLAN</span></div>
+        <div class="card-overlay">
+          <h3>Development Plan</h3>
+          <p>Download our 10-year plan</p>
+          <span class="card-btn">Click here</span>
+        </div>
+      </a>
+
+      <a href="#" class="image-card" style="background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('assets/church_hero_bg_1777569903880.png') center/cover;">
+        <div class="ribbon"><span>DECLARATION</span></div>
+        <div class="card-overlay">
+          <h3>Declaration</h3>
+          <p>View our yearly declaration</p>
+          <span class="card-btn">View here</span>
+        </div>
+      </a>
+
+      <a href="contact.html" class="image-card" style="background: linear-gradient(135deg, #FCA311, #FFD166);">
+        <div class="ribbon"><span>CONNECT</span></div>
+        <div class="card-overlay">
+          <h3>Lets Connect</h3>
+          <p>Reach out to our team</p>
+          <span class="card-btn">Connect</span>
+        </div>
+      </a>
+
+      <a href="https://t.me/gicglorymedia" target="_blank" rel="noopener" class="image-card telegram-card">
+        <div class="ribbon ribbon-telegram"><span>PHOTOS</span></div>
+        <div class="telegram-card-bg"></div>
+        <div class="card-overlay" style="opacity:1; background: linear-gradient(160deg, rgba(0,136,204,0.82), rgba(10,18,45,0.90));">
+          <i class="fa-brands fa-telegram" style="font-size:2.8rem; color:#fff; margin-bottom:12px;"></i>
+          <h3>Sunday Photos</h3>
+          <p>View &amp; share our weekly moments</p>
+          <span class="card-btn">Open Telegram</span>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="events" id="events">
+    <h2>Upcoming Events</h2>
+    <p style="color: #ccc; margin-bottom: 40px; margin-top: 10px;">Join us for our upcoming services and programs.</p>
+    
+    <div class="cards">
+      <div class="card event-card">
+        <div class="event-date">
+          <span class="day">14</span>
+          <span class="month">MAY</span>
+        </div>
+        <div class="event-info">
+          <h3>Supernatural Encounter Service</h3>
+          <p><i class="fa-regular fa-clock"></i> 8:00 AM</p>
+          <p><i class="fa-solid fa-location-dot"></i> Main Auditorium</p>
+        </div>
+      </div>
+
+      <div class="card event-card">
+        <div class="event-date">
+          <span class="day">25</span>
+          <span class="month">MAY</span>
+        </div>
+        <div class="event-info">
+          <h3>Night of Glory Vigil</h3>
+          <p><i class="fa-regular fa-clock"></i> 10:00 PM</p>
+          <p><i class="fa-solid fa-location-dot"></i> Main Auditorium</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Media Section -->
+  <section class="media-section" style="background: #f4f4f4; padding: 60px 20px; color: #333;">
+    <div class="media-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+      <div class="media-col">
+        <h2 style="margin-bottom: 20px; font-size: 1.5rem; text-transform: uppercase;">
+          <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener"
+             style="color:#FF0000; text-decoration:none; display:inline-flex; align-items:center; gap:10px;">
+            <i class="fa-brands fa-youtube"></i> Word To Go
+          </a>
+        </h2>
+        <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; border-radius: 6px; overflow:hidden;">
+          <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+            src="https://www.youtube.com/embed?listType=user_uploads&list=UCkWvkvhkDxV0dWNH6dPyxrA&index=1"
+            title="Glory Intercontinental Church – Latest Sermon"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener"
+           style="display:inline-block; margin-top:12px; font-size:0.85rem; color:#FF0000; text-decoration:none; font-weight:600;">
+          <i class="fa-brands fa-youtube"></i> @gloryintercontinentalchurch-01 &rarr;
+        </a>
+      </div>
+      <div class="media-col">
+        <h2 style="color: #0f9b8e; margin-bottom: 20px; font-size: 1.5rem; text-transform: uppercase;">Social Media</h2>
+        <div class="fb-container" style="background: white; border: 1px solid #ddd; height: 315px; overflow-y: auto;">
+          <!-- This would normally be a Facebook Page Plugin script/iframe -->
+          <div style="padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #eee;">
+            <div style="width: 40px; height: 40px; background: #0f9b8e; border-radius: 5px; margin-right: 15px;"></div>
+            <div>
+              <h4 style="color: #3b5998; font-size: 0.9rem;">Glory Intercontinental Church</h4>
+              <p style="font-size: 0.8rem; color: #777;">425,262 followers</p>
+            </div>
+          </div>
+          <div style="padding: 15px;">
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">Join us this Sunday for an amazing time in God's presence!</p>
+            <div style="width: 100%; height: 150px; background: #eee; display: flex; align-items: center; justify-content: center; color: #aaa;">[ Image Feed ]</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="background: #1a1a1a; border-top: 5px solid #8c8c2a;">
+    <div class="footer-content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; padding-bottom: 20px;">
+      
+      <!-- Contact Info -->
+      <div class="footer-section contact-info" style="font-size: 0.9rem; color: #ccc;">
+        <p style="display: flex; gap: 15px; margin-bottom: 15px;">
+          <i class="fa-solid fa-house" style="margin-top: 4px;"></i> 
+          <span>Glory Intercontinental Church<br>Faith City, Accra, Ghana</span>
+        </p>
+        <p style="display: flex; gap: 15px; margin-bottom: 15px;">
+          <i class="fa-solid fa-paper-plane" style="margin-top: 4px;"></i> 
+          <span>P.O. Box AN 1234, Accra - North, Ghana.</span>
+        </p>
+        <p style="display: flex; gap: 15px; margin-bottom: 15px;">
+          <i class="fa-solid fa-phone" style="margin-top: 4px;"></i> 
+          <span>Telephone 1: +233 552 010 444<br>Telephone 2: +233 552 010 333</span>
+        </p>
+        <p style="display: flex; gap: 15px; margin-bottom: 15px;">
+          <i class="fa-solid fa-envelope" style="margin-top: 4px;"></i> 
+          <span>General Information:<br>info@gloryintercontinental.org</span>
+        </p>
+      </div>
+
+      <!-- Social & Newsletter -->
+      <div class="footer-section">
+        <h4 style="color: white; font-size: 1rem; margin-bottom: 15px;">Follow us on Social Media</h4>
+        <div style="display: flex; gap: 15px; margin-bottom: 30px; font-size: 1.2rem; color: #d32f2f;">
+          <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener" style="color: #FF0000;" title="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" style="color: #d32f2f;"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" style="color: #d32f2f;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" style="color: #d32f2f;"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://t.me/gicglorymedia" target="_blank" rel="noopener" style="color: #0088cc;" title="Sunday Pictures"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+
+        <h4 style="color: white; font-size: 1rem; margin-bottom: 15px;">Sign-up to receive our newsletter</h4>
+        <form action="#" style="display: flex; flex-direction: column;">
+          <label style="color: #d32f2f; font-size: 0.8rem; margin-bottom: 5px;">Email</label>
+          <input type="email" required style="padding: 10px; margin-bottom: 10px; border: none; background: #f4f4f4;">
+          <button type="submit" style="background: #444; color: white; padding: 10px 20px; border: none; align-self: flex-start; cursor: pointer;">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Write to us -->
+      <div class="footer-section">
+        <h4 style="color: white; font-size: 1rem; margin-bottom: 15px;">Write to us:</h4>
+        <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+          <input type="text" placeholder="Name" required style="padding: 10px; border: none; background: #f4f4f4;">
+          <input type="email" placeholder="Email" required style="padding: 10px; border: none; background: #f4f4f4;">
+          <textarea placeholder="Message" rows="4" required style="padding: 10px; border: none; background: #f4f4f4; resize: vertical;"></textarea>
+          <button type="submit" style="background: #e60000; color: white; padding: 12px; border: none; cursor: pointer; font-weight: bold;">Submit</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom" style="border-top: none; text-align: left; max-width: 1200px; margin: 0 auto; padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <i class="fa-solid fa-church" style="color: white; font-size: 2rem;"></i>
+        <div>
+          <h4 style="color: white; margin: 0;">GLORY INTERCONTINENTAL</h4>
+          <p style="color: #777; margin: 0; font-size: 0.7rem;">CHURCH</p>
+        </div>
+      </div>
+      <div style="text-align: right; color: #777; font-size: 0.8rem;">
+        <p><a href="#" style="color: #d32f2f;">Terms & Conditions</a> | <a href="#" style="color: #d32f2f;">Privacy Policy</a> | Refund Policy</p>
+        <p>&copy; 2007 - 2026. Glory Intercontinental Church. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // ── Hero Slideshow ──────────────────────────────────────────────────────
+    (function () {
+      const slides = document.querySelectorAll('.slide-track .slide');
+      const dots   = document.querySelectorAll('.slide-dots .dot');
+      const prev   = document.getElementById('slidePrev');
+      const next   = document.getElementById('slideNext');
+      let current  = 0;
+      let timer;
+
+      function goTo(index) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+      }
+
+      function startTimer() {
+        timer = setInterval(() => goTo(current + 1), 6000);
+      }
+
+      function resetTimer() {
+        clearInterval(timer);
+        startTimer();
+      }
+
+      prev.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
+      next.addEventListener('click', () => { goTo(current + 1); resetTimer(); });
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          goTo(parseInt(dot.dataset.index));
+          resetTimer();
+        });
+      });
+
+      // Pause on hover
+      const hero = document.querySelector('.hero-slideshow');
+      hero.addEventListener('mouseenter', () => clearInterval(timer));
+      hero.addEventListener('mouseleave', () => startTimer());
+
+      startTimer();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ministries | Glory Intercontinental Church</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Ministries Page ──────────────────────────────────── */
+    .min-section { padding: 70px 20px; }
+    .min-section:nth-child(even) { background: #f4f7f9; }
+    .min-container { max-width: 1100px; margin: 0 auto; }
+
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 1.9rem; color: #1a1f71; }
+    .section-title p { color: #666; max-width: 680px; margin: 10px auto 0; line-height: 1.7; }
+    .section-title .line { width: 60px; height: 4px; background: #0f9b8e; margin: 12px auto 0; border-radius: 2px; }
+
+    /* Ministry cards */
+    .min-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .min-card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.25s, box-shadow 0.25s; }
+    .min-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+    .min-card-header { padding: 28px 25px 20px; display: flex; align-items: center; gap: 18px; }
+    .min-card-icon { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .min-card-icon i { font-size: 1.6rem; color: #fff; }
+    .min-card-header h3 { font-size: 1.1rem; color: #1a1f71; margin-bottom: 4px; }
+    .min-card-header .tag { font-size: 0.75rem; color: #0f9b8e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .min-card-body { padding: 0 25px 25px; }
+    .min-card-body p { color: #555; font-size: 0.93rem; line-height: 1.75; }
+    .min-card-body .vision { font-style: italic; color: #1a1f71; font-size: 0.88rem; margin-top: 10px; border-left: 3px solid #0f9b8e; padding-left: 10px; }
+
+    /* Department cards */
+    .dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .dept-card { background: #fff; border-radius: 10px; padding: 28px 22px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); border-top: 3px solid #1a1f71; text-align: center; }
+    .dept-card i { font-size: 2rem; color: #1a1f71; margin-bottom: 15px; }
+    .dept-card h3 { font-size: 1rem; color: #222; margin-bottom: 8px; }
+    .dept-card p { color: #666; font-size: 0.88rem; line-height: 1.65; }
+
+    /* Church system */
+    .system-strip { background: linear-gradient(135deg, #1a1f71, #0f9b8e); color: #fff; padding: 70px 20px; }
+    .system-strip .section-title h2 { color: #fff; }
+    .system-strip .section-title p { color: rgba(255,255,255,0.8); }
+    .system-flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px; margin-top: 40px; }
+    .flow-item { text-align: center; }
+    .flow-bubble { width: 100px; height: 100px; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 0.85rem; font-weight: 600; color: #fff; padding: 10px; }
+    .flow-arrow { font-size: 1.5rem; color: rgba(255,255,255,0.5); }
+    .flow-item .label { font-size: 0.78rem; color: rgba(255,255,255,0.7); }
+
+    /* Membership CTA strip */
+    .join-strip { background: #0f9b8e; padding: 60px 20px; text-align: center; color: #fff; }
+    .join-strip h2 { font-size: 1.8rem; margin-bottom: 15px; }
+    .join-strip p { max-width: 650px; margin: 0 auto 30px; opacity: 0.9; line-height: 1.8; }
+    .join-strip a { display: inline-block; background: #fff; color: #0f9b8e; padding: 14px 35px; border-radius: 30px; font-weight: 700; text-decoration: none; }
+
+    @media(max-width: 600px) {
+      .flow-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-content">
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://t.me/gicglorymedia" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+      <div class="top-bar-actions">
+        <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener" style="text-decoration:none;">
+          <button class="btn-live"><i class="fa-brands fa-youtube"></i> Live Services</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <a href="index.html" class="logo">
+      <img src="assets/logo-gic-enhanced.png" alt="Glory Intercontinental Church" title="Glory Intercontinental Church">
+    </a>
+    <nav id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="ministries.html" class="active">Ministries</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="buttons nav-buttons">
+      <button class="give" onclick="window.location.href='give.html'"><i class="fa-solid fa-heart"></i> Give</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </header>
+
+  <!-- Inner Hero -->
+  <section class="hero inner-hero" style="background: linear-gradient(135deg, rgba(26,31,113,0.88), rgba(15,155,142,0.85)), url('assets/photo_2026-03-16_15-10-48.jpg') center/cover no-repeat; min-height: 320px;">
+    <div class="hero-content" style="text-align:center;">
+      <div style="display:inline-block; background:rgba(255,255,255,0.15); padding:5px 18px; border-radius:20px; font-size:0.85rem; color:#fff; margin-bottom:15px;">
+        <i class="fa-solid fa-hands-praying"></i> Glory Intercontinental Church
+      </div>
+      <h1 style="font-size:clamp(1.8rem,4vw,3rem);">Our Ministries &amp; Departments</h1>
+      <p style="max-width:600px; margin:0 auto; opacity:0.9;">Every ministry is a purposeful vessel in the hands of God — fulfilling the vision of GIC.</p>
+    </div>
+  </section>
+
+  <!-- ── Core Ministries ─────────────────────────────────────── -->
+  <section class="min-section" style="background:#fff;">
+    <div class="min-container">
+      <div class="section-title">
+        <h2>Our Ministries</h2>
+        <p>GIC has several active ministries dedicated to spreading God's love, healing, and breakthrough in every sphere of life.</p>
+        <div class="line"></div>
+      </div>
+      <div class="min-grid">
+
+        <!-- Night of Possibilities -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #1a1f71, #0f9b8e);">
+              <i class="fa-solid fa-moon"></i>
+            </div>
+            <div>
+              <span class="tag">Flagship Event</span>
+              <h3>Night of Possibilities (NOP)</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>An overnight prayer and breakthrough gathering characterised by the Word, Prayer, Praise and manifestations of the favoring and prospering power of God. Held periodically, it has ministered to countless students and households seeking divine favor.</p>
+            <p class="vision">"Causing men to experience the excellent life of God, planned for them in Christ, thereby bringing them into the reality of God's unending supply of favor and breakthrough."</p>
+          </div>
+        </div>
+
+        <!-- Healing School -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #d62828, #f77f00);">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <span class="tag">Healing Ministry</span>
+              <h3>Healing School Ministry</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>Dedicated to revealing the love of God through healing and building the faith of people to access divine health. The Healing School educates, prays for, and follows up with individuals seeking God's healing power.</p>
+            <p class="vision">"To destroy the works of the devil and extend the loving kindness of God unto all."</p>
+          </div>
+        </div>
+
+        <!-- Sumphonia -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #e040fb, #7b1fa2);">
+              <i class="fa-solid fa-music"></i>
+            </div>
+            <div>
+              <span class="tag">Praise &amp; Worship</span>
+              <h3>Sumphonia Ministry</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>GIC's music and praise ministry. Sumphonia ministers at Sunday services and all special programs — Phanero, Healing School, and Night of Possibilities. They sing with grace and power, presenting the glory of God through praise.</p>
+            <p class="vision">"We present the glory of God through praise — Glory Praise."</p>
+          </div>
+        </div>
+
+        <!-- Phanero Crusade -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #f4a261, #e76f51);">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <span class="tag">Crusade Ministry</span>
+              <h3>Phanero Crusade Ministry</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>A super-charged gathering of the Word, Praise, and divine manifestations reaching students and households across universities and Senior High Schools in Kumasi, Ghana, and beyond. Phanero is GIC's healing and breakthrough crusade.</p>
+            <p class="vision">"To become the biggest healing and breakthrough gathering the World has ever witnessed."</p>
+          </div>
+        </div>
+
+        <!-- Real Testimony -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #06d6a0, #028a5f);">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <span class="tag">Testimony Ministry</span>
+              <h3>Real Testimony Ministry</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>The Real Testimony Ministry builds faith through evidential testimonies, drawing all men to God through the evidence of His working power. They minister testimonies of divine healing, favour, and salvation.</p>
+            <p class="vision">"To glorify the Father and build the faith of people through evidential testimonies, ministered with an unwavering spirit of love."</p>
+          </div>
+        </div>
+
+        <!-- First Timers -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #fca311, #e09000);">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <div>
+              <span class="tag">Evangelism</span>
+              <h3>First Timers Ministry</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>Dedicated to welcoming new visitors, following up, and helping them find their place in GIC. The ministry visits first timers at KNUST, Gaza, Bomso, and Kumasi Technical University every Saturday, expressing the love of Christ.</p>
+            <p class="vision">"Expressing first Love towards the sheep of God, making them conscious of their true inheritance in Christ."</p>
+          </div>
+        </div>
+
+        <!-- International & Virtual -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #0096c7, #023e8a);">
+              <i class="fa-solid fa-earth-africa"></i>
+            </div>
+            <div>
+              <span class="tag">International Ministry</span>
+              <h3>GIC International &amp; Virtual Ministry</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>Spreading the Gospel of Jesus Christ, transforming lives, and building strong communities across the globe. The International Ministry supports local and global missions and empowers believers to live out their faith through service and love.</p>
+            <p class="vision">"A world where individuals, families, and communities are restored, empowered, and equipped to fulfill their divine purposes."</p>
+          </div>
+        </div>
+
+        <!-- Kingdom Leadership Consortium -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #8338ec, #3a0ca3);">
+              <i class="fa-solid fa-landmark-dome"></i>
+            </div>
+            <div>
+              <span class="tag">Leadership</span>
+              <h3>Kingdom Leadership Consortium (KLC)</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>An association empowering and equipping godly leaders to impact politics and governance globally, anchored in the Spirit, guided by the Word, and driven by love and integrity. Membership is open to leaders, politicians, and social activists.</p>
+            <p class="vision">"Inspiring a generation of Godly politicians and leaders who can transform governance."</p>
+          </div>
+        </div>
+
+        <!-- Centre for Entrepreneurial Excellence -->
+        <div class="min-card">
+          <div class="min-card-header">
+            <div class="min-card-icon" style="background: linear-gradient(135deg, #2ec4b6, #0a7d74);">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div>
+              <span class="tag">Business &amp; Innovation</span>
+              <h3>Centre for Entrepreneurial Excellence (CFEE)</h3>
+            </div>
+          </div>
+          <div class="min-card-body">
+            <p>Empowering individuals with the knowledge, skills, and mindset to excel as entrepreneurs, fostering innovation and sustainable growth within the church community and beyond. Slogan: <em>Fueling Innovation, Nurturing Excellence.</em></p>
+            <p class="vision">"A thriving ecosystem of entrepreneurs rooted in faith, embracing creativity and driving positive change."</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Church System ──────────────────────────────────────── -->
+  <div class="system-strip">
+    <div class="min-container">
+      <div class="section-title">
+        <h2>How the Church is Structured</h2>
+        <p>GIC operates a layered system from small cell groups all the way up to a global church network.</p>
+      </div>
+      <div class="system-flow">
+        <div class="flow-item">
+          <div class="flow-bubble">Cell<br><small style="font-weight:400; font-size:0.72rem;">Min. 7 members</small></div>
+          <div class="label">Basic unit</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">
+          <div class="flow-bubble">Circuit<br><small style="font-weight:400; font-size:0.72rem;">3 Cells</small></div>
+          <div class="label">Led by Elder</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">
+          <div class="flow-bubble">Church<br><small style="font-weight:400; font-size:0.72rem;">3 Circuits</small></div>
+          <div class="label">Min. 40 members</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">
+          <div class="flow-bubble">District /<br>Region</div>
+          <div class="label">Zonal expansion</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">
+          <div class="flow-bubble">National /<br>Continental</div>
+          <div class="label">Global reach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Departments ────────────────────────────────────────── -->
+  <section class="min-section">
+    <div class="min-container">
+      <div class="section-title">
+        <h2>Church Departments</h2>
+        <p>Every department plays a vital role in ensuring the smooth running of the church and the fulfilment of its vision.</p>
+        <div class="line"></div>
+      </div>
+      <div class="dept-grid">
+
+        <div class="dept-card">
+          <i class="fa-solid fa-door-open"></i>
+          <h3>Ushering Department</h3>
+          <p>Ensuring the order, security, and smooth coordination of services. Ushers welcome, guide, and serve the congregation with the love of Christ.</p>
+        </div>
+
+        <div class="dept-card" style="border-top-color: #0f9b8e;">
+          <i class="fa-solid fa-coins"></i>
+          <h3>Finance Department</h3>
+          <p>Inaugurated in October 2022 to properly document, monitor, and review all church income and expenses with full accountability.</p>
+        </div>
+
+        <div class="dept-card" style="border-top-color: #d62828;">
+          <i class="fa-solid fa-photo-film"></i>
+          <h3>Media Department</h3>
+          <p>Creating and delivering high-quality content to inform, entertain, and engage the church audience with compelling stories and visuals.</p>
+        </div>
+
+        <div class="dept-card" style="border-top-color: #7b1fa2;">
+          <i class="fa-solid fa-microphone"></i>
+          <h3>Technical Department</h3>
+          <p>Managing audio-visual systems, sound, lighting, and all technical equipment to ensure seamless service delivery.</p>
+        </div>
+
+        <div class="dept-card" style="border-top-color: #e040fb;">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>Cherubic Department</h3>
+          <p>Ensuring immaculate organisation and uncompromising protocol in all church gatherings, guarding and guiding the Head Pastor and invited ministers.</p>
+        </div>
+
+        <div class="dept-card" style="border-top-color: #f4a261;">
+          <i class="fa-solid fa-clipboard-list"></i>
+          <h3>Protocol Department</h3>
+          <p>Providing a hospitable environment for visiting guest ministers and ensuring orderly dissemination of information from the office of the Head Pastor.</p>
+        </div>
+
+        <div class="dept-card" style="border-top-color: #06d6a0;">
+          <i class="fa-solid fa-bus"></i>
+          <h3>Transport Department</h3>
+          <p>Removing transportation barriers for members to participate in church activities, fostering fellowship and enabling community outreach and invasion.</p>
+        </div>
+
+        <div class="dept-card" style="border-top-color: #fca311;">
+          <i class="fa-solid fa-handshake-angle"></i>
+          <h3>Partnership Department</h3>
+          <p>Guiding partners to build their businesses and live an excellent life in Christ. Partnership is open to individuals, businesses, cells, and institutions.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Membership / Join CTA ──────────────────────────────── -->
+  <div class="join-strip">
+    <h2>Find Your Place in GIC</h2>
+    <p>Every member of GIC is placed in a cell and connected to a department or ministry that suits their gift. Whether you're new or looking to get more involved, we'd love to connect with you.</p>
+    <a href="contact.html"><i class="fa-solid fa-handshake"></i> Get Connected</a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="background: #1a1a1a; border-top: 5px solid #8c8c2a;">
+    <div class="footer-content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; padding-bottom: 20px;">
+      <div class="footer-section contact-info" style="font-size: 0.9rem; color: #ccc;">
+        <p style="display:flex; gap:15px; margin-bottom:15px;"><i class="fa-solid fa-church" style="color:gold; margin-top:4px;"></i><span><strong style="color:#fff;">Glory Intercontinental Church</strong><br>Raising followers into leaders.</span></p>
+        <p style="display:flex; gap:15px; margin-bottom:15px;"><i class="fa-solid fa-phone" style="margin-top:4px;"></i><span>+233 552 010 444</span></p>
+        <p style="display:flex; gap:15px; margin-bottom:15px;"><i class="fa-solid fa-envelope" style="margin-top:4px;"></i><span>info@gloryintercontinental.org</span></p>
+      </div>
+      <div class="footer-section">
+        <h3 style="color:#fff; margin-bottom:15px;">Quick Links</h3>
+        <a href="index.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Home</a>
+        <a href="about.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">About</a>
+        <a href="ministries.html" style="display:block; color:#0f9b8e; text-decoration:none; margin-bottom:8px;">Ministries</a>
+        <a href="events.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Events</a>
+        <a href="contact.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Contact</a>
+        <a href="give.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Give</a>
+      </div>
+      <div class="footer-section">
+        <h4 style="color:#fff; margin-bottom:15px;">Follow Us</h4>
+        <div style="display:flex; gap:15px; font-size:1.2rem; margin-bottom:20px;">
+          <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener" style="color:#FF0000;"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" style="color:#1877f2;"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" style="color:#e1306c;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://t.me/gicglorymedia" target="_blank" rel="noopener" style="color:#0088cc;"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+        <p style="color:#777; font-size:0.85rem;">All Bible quotations are from the King James Version (KJV).</p>
+      </div>
+    </div>
+    <div class="footer-bottom" style="border-top:1px solid #333; text-align:center; padding-top:20px; color:#777; font-size:0.8rem;">
+      <p>&copy; 2014 – 2026 Glory Intercontinental Church. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Glory Intercontinental Church</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-content">
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+      <div class="top-bar-actions">
+        <button class="btn-live"><i class="fa-solid fa-play"></i> Live Services</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <a href="index.html" class="logo">
+      <img src="assets/logo-gic-enhanced.png" alt="Glory Intercontinental Church" title="Glory Intercontinental Church">
+    </a>
+    <nav id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="events.html" class="active">Events</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="buttons nav-buttons"><button class="give" onclick="window.location.href='give.html'"><i class="fa-solid fa-heart"></i> Give</button></div>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="inner-hero" style="background: linear-gradient(135deg, rgba(26,31,113,0.9), rgba(15,155,142,0.8));">
+    <div class="hero-content">
+      <h1>Upcoming Events</h1>
+      <p style="color:#e0e0e0; margin-top:10px;">Join us for worship, fellowship, and community impact.</p>
+    </div>
+  </section>
+
+  <!-- Events Grid -->
+  <section class="sermons">
+    <div class="cards-grid" id="events-grid" style="margin-top:0;">
+      <!-- Events will be injected here by script.js -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section"><h3><i class="fa-solid fa-church" style="color: gold;"></i> Glory Int'l</h3><p>Raising leaders who will impact every sphere of society with the principles of Christ.</p></div>
+      <div class="footer-section"><h3>Quick Links</h3><a href="#">History</a><a href="#">Church Services</a><a href="#">Statement of Faith</a><a href="#">Our Philosophy</a></div>
+      <div class="footer-section"><h3>Contact Us</h3><p>123 Glory Avenue, Faith City</p><p>Phone: +233 552 010 444</p><p>Email: info@gloryintercontinental.org</p></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Glory Intercontinental Church. All rights reserved.</p></div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Fetch events from API and render cards
+    fetch('/api/events')
+      .then(res => res.json())
+      .then(data => {
+        const grid = document.getElementById('events-grid');
+        data.forEach(ev => {
+          const card = document.createElement('div');
+          card.className = 'card event-card';
+          card.innerHTML = `
+            <div class="event-date"><span class="day">${ev.day}</span><span class="month">${ev.month}</span></div>
+            <div class="event-info"><h3>${ev.title}</h3><p><i class="fa-regular fa-clock"></i> ${ev.time}</p><p><i class="fa-solid fa-location-dot"></i> ${ev.location}</p></div>`;
+          grid.appendChild(card);
+        });
+      })
+      .catch(err => console.error('Failed to load events', err));
+  </script>
+</body>
+</html>

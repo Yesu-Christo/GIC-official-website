@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Glory Intercontinental Church</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── About Page Extras ───────────────────────────────── */
+    .about-section { padding: 70px 20px; background: #fff; }
+    .about-section:nth-child(even) { background: #f4f7f9; }
+    .about-container { max-width: 1100px; margin: 0 auto; }
+
+    .about-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .about-intro img { width: 100%; border-radius: 10px; object-fit: cover; max-height: 400px; }
+    .about-intro .text h2 { color: #0f9b8e; font-size: 2rem; margin-bottom: 15px; }
+    .about-intro .text p { color: #444; line-height: 1.8; margin-bottom: 12px; }
+    .about-intro .text .badge { display: inline-block; background: #0f9b8e; color: #fff; padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 15px; }
+
+    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+    .vm-card { background: #fff; border-radius: 10px; padding: 35px 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); border-top: 4px solid #0f9b8e; }
+    .vm-card.mission { border-top-color: #1a1f71; }
+    .vm-card i { font-size: 2rem; color: #0f9b8e; margin-bottom: 15px; }
+    .vm-card.mission i { color: #1a1f71; }
+    .vm-card h3 { font-size: 1.3rem; margin-bottom: 10px; color: #222; }
+    .vm-card p, .vm-card ul { color: #555; line-height: 1.8; }
+    .vm-card ul { padding-left: 18px; }
+    .vm-card ul li { margin-bottom: 6px; }
+
+    .faith-section-title { text-align: center; margin-bottom: 40px; }
+    .faith-section-title h2 { color: #1a1f71; font-size: 1.9rem; }
+    .faith-section-title p { color: #666; max-width: 700px; margin: 10px auto 0; }
+
+    .faith-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .faith-card { background: #fff; border-radius: 10px; padding: 30px 25px; box-shadow: 0 3px 12px rgba(0,0,0,0.07); transition: transform 0.2s; }
+    .faith-card:hover { transform: translateY(-4px); }
+    .faith-card .icon-wrap { width: 55px; height: 55px; background: linear-gradient(135deg, #0f9b8e, #1a1f71); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+    .faith-card .icon-wrap i { color: #fff; font-size: 1.3rem; }
+    .faith-card h3 { font-size: 1.05rem; color: #222; margin-bottom: 8px; }
+    .faith-card p { color: #666; font-size: 0.92rem; line-height: 1.7; }
+    .faith-card .ref { display: inline-block; margin-top: 10px; font-size: 0.78rem; color: #0f9b8e; font-style: italic; }
+
+    .leadership-section { background: #1a1f71; padding: 70px 20px; }
+    .leadership-section .faith-section-title h2 { color: #fff; }
+    .leadership-section .faith-section-title p { color: #ccc; }
+    .leader-card { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 30px 25px; border: 1px solid rgba(255,255,255,0.15); text-align: center; color: #fff; }
+    .leader-card i { font-size: 2.5rem; color: #ffd700; margin-bottom: 15px; }
+    .leader-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .leader-card p { color: #ccc; font-size: 0.88rem; line-height: 1.6; }
+    .leader-card .title-badge { display: inline-block; background: #0f9b8e; color: #fff; padding: 3px 12px; border-radius: 20px; font-size: 0.75rem; margin-bottom: 10px; }
+
+    .history-strip { background: linear-gradient(135deg, #0f9b8e, #1a1f71); color: #fff; padding: 60px 20px; text-align: center; }
+    .history-strip h2 { font-size: 1.8rem; margin-bottom: 15px; }
+    .history-strip p { max-width: 800px; margin: 0 auto; line-height: 1.8; font-size: 1rem; opacity: 0.9; }
+    .history-milestones { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 40px; }
+    .milestone { text-align: center; }
+    .milestone .year { font-size: 2rem; font-weight: 700; color: #ffd700; }
+    .milestone .label { font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-top: 5px; }
+
+    .service-info { background: #f4f7f9; padding: 70px 20px; }
+    .service-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 40px; }
+    .svc-card { background: #fff; border-radius: 10px; padding: 30px 25px; text-align: center; box-shadow: 0 3px 12px rgba(0,0,0,0.07); }
+    .svc-card i { font-size: 2rem; color: #1a1f71; margin-bottom: 15px; }
+    .svc-card h3 { font-size: 1.05rem; color: #222; margin-bottom: 8px; }
+    .svc-card p { color: #666; font-size: 0.9rem; }
+    .svc-card .time { color: #0f9b8e; font-weight: 600; margin-top: 10px; font-size: 0.9rem; }
+
+    @media(max-width:768px) {
+      .about-intro, .vm-grid { grid-template-columns: 1fr; }
+      .about-intro img { max-height: 250px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-content">
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://t.me/gicglorymedia" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+      <div class="top-bar-actions">
+        <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener" style="text-decoration:none;">
+          <button class="btn-live"><i class="fa-brands fa-youtube"></i> Live Services</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+    <a href="index.html" class="logo">
+      <img src="assets/logo-gic-enhanced.png" alt="Glory Intercontinental Church" title="Glory Intercontinental Church">
+    </a>
+    <nav id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="events.html">Events</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="buttons nav-buttons">
+      <button class="give" onclick="window.location.href='give.html'"><i class="fa-solid fa-heart"></i> Give</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </header>
+
+  <!-- Inner Hero -->
+  <section class="hero inner-hero" style="background: linear-gradient(135deg, rgba(26,31,113,0.88), rgba(15,155,142,0.85)), url('assets/photo_2026-03-16_15-00-49.jpg') center/cover no-repeat; min-height: 320px;">
+    <div class="hero-content" style="text-align:center;">
+      <div style="display:inline-block; background:rgba(255,255,255,0.15); padding:5px 18px; border-radius:20px; font-size:0.85rem; color:#fff; margin-bottom:15px;">
+        <i class="fa-solid fa-church"></i> Glory Intercontinental Church
+      </div>
+      <h1 style="font-size:clamp(1.8rem,4vw,3rem);">About Us</h1>
+      <p style="max-width:600px; margin:0 auto; opacity:0.9;">Rooted in Christ. Raising leaders. Transforming generations.</p>
+    </div>
+  </section>
+
+  <!-- ── Who We Are ─────────────────────────────────────────── -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-intro">
+        <img src="assets/photo_2026-03-02_10-07-55.jpg" alt="GIC Church gathering" loading="lazy">
+        <div class="text">
+          <span class="badge"><i class="fa-solid fa-church"></i> Est. November 2014</span>
+          <h2>Who We Are</h2>
+          <p>
+            Glory Intercontinental Church (GIC) is a legally established non-profit organisation registered under the Company's Code 1963 Act 172 of the Republic of Ghana, formally registered in 2023.
+          </p>
+          <p>
+            We are part of the body of Christ, set up on <strong>1st November 2014</strong>, with a clear mandate to raise followers into leaders and leaders into agents of change who can execute dominion in every sphere of society — governmental, financial, and academic.
+          </p>
+          <p>
+            Our slogan is rooted in God's purpose: <em>"Our end is the Throne of Glory."</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Vision & Mission ──────────────────────────────────── -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="faith-section-title">
+        <h2>Our Vision &amp; Mission</h2>
+        <p>Everything we do is anchored in a clear, God-given purpose.</p>
+      </div>
+      <div class="vm-grid">
+        <div class="vm-card">
+          <i class="fa-solid fa-eye"></i>
+          <h3>Our Vision</h3>
+          <p>
+            Raising men with the standard of the Word and the Spirit who qualify to sit on the glorious high throne.
+          </p>
+        </div>
+        <div class="vm-card mission">
+          <i class="fa-solid fa-bullseye"></i>
+          <h3>Our Mission</h3>
+          <ul>
+            <li>Transform followers into leaders and leaders into agents of change who can influence and positively impact society.</li>
+            <li>Raise leaders who can replenish, subdue and have dominion on earth.</li>
+            <li>Cultivate faith-based principles in followers.</li>
+            <li>Emphasise sound doctrine, communion, fasting, prayers, and fellowship of the Spirit.</li>
+            <li>Equip the saints with God's standard in order to control governmental, financial and academic sectors.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── History Strip ─────────────────────────────────────── -->
+  <div class="history-strip">
+    <h2>Our Journey</h2>
+    <p>
+      Glory Intercontinental Church began in faith on 1st November 2014 and has grown from a small gathering to a vibrant, multifaceted church with cells, circuits, and ministries reaching students and households across Kumasi, Ghana, and beyond.
+    </p>
+    <div class="history-milestones">
+      <div class="milestone">
+        <div class="year">2014</div>
+        <div class="label">Church Founded</div>
+      </div>
+      <div class="milestone">
+        <div class="year">2021</div>
+        <div class="label">Ushering Dept Established</div>
+      </div>
+      <div class="milestone">
+        <div class="year">2022</div>
+        <div class="label">Finance Dept Inaugurated</div>
+      </div>
+      <div class="milestone">
+        <div class="year">2023</div>
+        <div class="label">Officially Registered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Statement of Faith ────────────────────────────────── -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="faith-section-title">
+        <h2>Statement of Faith</h2>
+        <p>What we believe is the foundation upon which everything at GIC is built.</p>
+      </div>
+      <div class="faith-grid">
+
+        <div class="faith-card">
+          <div class="icon-wrap"><i class="fa-solid fa-book-bible"></i></div>
+          <h3>Faith-Based Principle</h3>
+          <p>The true experience of the life of Christ in the believer is hinged on faith in the Word of God accompanied by our confessions.</p>
+          <span class="ref">2 Cor 4:14 · 2 Cor 5:7 · Heb 10:23</span>
+        </div>
+
+        <div class="faith-card">
+          <div class="icon-wrap"><i class="fa-solid fa-cross"></i></div>
+          <h3>Birth, Death &amp; Resurrection</h3>
+          <p>The Son of God was incarnated through immaculate conception, died on the cross, was buried three days, and resurrected to justify all who believe.</p>
+          <span class="ref">Matt 1:18 · Romans 5:18</span>
+        </div>
+
+        <div class="faith-card">
+          <div class="icon-wrap"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3>Believe in Divine Health</h3>
+          <p>Through the death and resurrection of Jesus, all men have been granted access to enjoy a life of divine health without the fear of sickness and diseases.</p>
+          <span class="ref">3 John 1:2</span>
+        </div>
+
+        <div class="faith-card">
+          <div class="icon-wrap"><i class="fa-solid fa-fire"></i></div>
+          <h3>Holy Ghost Baptism</h3>
+          <p>A man's empowerment for witnessing Christ in all spheres of life is achieved through the baptism of the Holy Ghost, granting boldness to represent Christ everywhere.</p>
+          <span class="ref">Acts 1:8 · Acts 4:31</span>
+        </div>
+
+        <div class="faith-card">
+          <div class="icon-wrap"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Eternal Judgment</h3>
+          <p>All men irrespective of race and religion will account to their Maker on all things done on earth. This judgment determines the fate of everyone — Heaven or Hell.</p>
+          <span class="ref">Rev 20:12 · Eccl 12:14</span>
+        </div>
+
+        <div class="faith-card">
+          <div class="icon-wrap"><i class="fa-solid fa-star-of-david"></i></div>
+          <h3>Supernatural Forces</h3>
+          <p>The affairs of the universe are governed by spiritual beings — God the Supreme Being and His angels of light, as well as the adversaries: demons and Satan.</p>
+          <span class="ref">Gen 1:1 · Matt 4:1 · Ps 91:11</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Senior Pastor ──────────────────────────────────────── -->
+  <section class="leadership-section">
+    <div class="about-container">
+      <div class="faith-section-title">
+        <h2>Our Senior Pastor</h2>
+        <p>Appointed by God and serving with purpose, wisdom, and divine order.</p>
+      </div>
+      <div class="faith-grid" style="max-width: 700px; margin: 0 auto;">
+        <div class="leader-card" style="grid-column: 1 / -1; max-width: 440px; margin: 0 auto;">
+          <i class="fa-solid fa-user-tie"></i>
+          <div class="title-badge">Senior Pastor &amp; Head of GIC</div>
+          <h3 style="font-size: 1.4rem;">Pastor Richard Obeng</h3>
+          <p>
+            Pastor Richard Obeng is the founder and Senior Pastor of Glory Intercontinental Church. He oversees all GIC churches, guides the church according to divine order, and rules the church according to God's model. He is also the Chief Patron of the Kingdom Leadership Consortium (KLC).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service Times ──────────────────────────────────────── -->
+  <section class="service-info">
+    <div class="about-container">
+      <div class="faith-section-title">
+        <h2>Service Times</h2>
+        <p>Come worship with us. Everyone is welcome at Glory Intercontinental Church.</p>
+      </div>
+      <div class="service-cards">
+        <div class="svc-card">
+          <i class="fa-solid fa-sun"></i>
+          <h3>Sunday Service</h3>
+          <p>Our main weekly gathering for worship, the Word, and fellowship.</p>
+          <p class="time"><i class="fa-regular fa-clock"></i> Every Sunday</p>
+        </div>
+        <div class="svc-card">
+          <i class="fa-solid fa-people-group"></i>
+          <h3>Cell Meetings</h3>
+          <p>Small-group gatherings in communities — the basic unit of the GIC body. Each cell meets once a week.</p>
+          <p class="time"><i class="fa-regular fa-clock"></i> Weekly</p>
+        </div>
+        <div class="svc-card">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <h3>Circuit Meetings</h3>
+          <p>A network of cells meeting together once a month, headed by the Elder in charge of that circuit.</p>
+          <p class="time"><i class="fa-regular fa-clock"></i> Monthly</p>
+        </div>
+        <div class="svc-card">
+          <i class="fa-solid fa-moon"></i>
+          <h3>Night of Possibilities</h3>
+          <p>Our flagship overnight prayer &amp; breakthrough service. Characterised by the Word, Prayer, and Praise.</p>
+          <p class="time"><i class="fa-regular fa-clock"></i> Periodic</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Membership CTA ─────────────────────────────────────── -->
+  <section style="background: #0f9b8e; padding: 60px 20px; text-align: center; color: #fff;">
+    <h2 style="font-size: 1.9rem; margin-bottom: 15px;">Become Part of the Family</h2>
+    <p style="max-width: 650px; margin: 0 auto 30px; opacity: 0.9; line-height: 1.8;">
+      Anyone wishing to join GIC can make a request to a Pastor or Elder. You'll be given a membership application, a copy of our vision &amp; mission, and placed into a cell and department suited to you.
+    </p>
+    <a href="contact.html" style="display:inline-block; background:#fff; color:#0f9b8e; padding:14px 35px; border-radius:30px; font-weight:700; text-decoration:none; font-size:1rem;">
+      <i class="fa-solid fa-handshake"></i> Connect with Us
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="background: #1a1a1a; border-top: 5px solid #8c8c2a;">
+    <div class="footer-content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; padding-bottom: 20px;">
+      <div class="footer-section contact-info" style="font-size: 0.9rem; color: #ccc;">
+        <p style="display:flex; gap:15px; margin-bottom:15px;"><i class="fa-solid fa-church" style="color:gold; margin-top:4px;"></i><span><strong style="color:#fff;">Glory Intercontinental Church</strong><br>Raising followers into leaders.</span></p>
+        <p style="display:flex; gap:15px; margin-bottom:15px;"><i class="fa-solid fa-phone" style="margin-top:4px;"></i><span>+233 552 010 444</span></p>
+        <p style="display:flex; gap:15px; margin-bottom:15px;"><i class="fa-solid fa-envelope" style="margin-top:4px;"></i><span>info@gloryintercontinental.org</span></p>
+      </div>
+      <div class="footer-section">
+        <h3 style="color:#fff; margin-bottom:15px;">Quick Links</h3>
+        <a href="index.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Home</a>
+        <a href="about.html" style="display:block; color:#0f9b8e; text-decoration:none; margin-bottom:8px;">About</a>
+        <a href="ministries.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Ministries</a>
+        <a href="events.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Events</a>
+        <a href="contact.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Contact</a>
+        <a href="give.html" style="display:block; color:#ccc; text-decoration:none; margin-bottom:8px;">Give</a>
+      </div>
+      <div class="footer-section">
+        <h4 style="color:#fff; margin-bottom:15px;">Follow Us</h4>
+        <div style="display:flex; gap:15px; font-size:1.2rem; margin-bottom:20px;">
+          <a href="https://www.youtube.com/@gloryintercontinentalchurch-01" target="_blank" rel="noopener" style="color:#FF0000;"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" style="color:#1877f2;"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" style="color:#e1306c;"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://t.me/gicglorymedia" target="_blank" rel="noopener" style="color:#0088cc;"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+        <p style="color:#777; font-size:0.85rem;">All Bible quotations are from the King James Version (KJV).</p>
+      </div>
+    </div>
+    <div class="footer-bottom" style="border-top:1px solid #333; text-align:center; padding-top:20px; color:#777; font-size:0.8rem;">
+      <p>&copy; 2014 – 2026 Glory Intercontinental Church. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
